@@ -78,8 +78,8 @@ readinessProbe:
   periodSeconds: 5
 
 autoscaling:
-  enabled: false
-  minReplicas: 1
+  enabled: true
+  minReplicas: 2
   maxReplicas: 8
   targetCPUUtilizationPercentage: 80
 
