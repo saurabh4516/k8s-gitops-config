@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: customer-service-gitops
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/saurabh4516/k8s-gitops-config.git
+    targetRevision: main
+    path: charts/customer-service
+    helm:
+      releaseName: customer-service-gitops
+      parameters:
+        - name: fullnameOverride
+          value: customer-service-gitops
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cloudcart
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
